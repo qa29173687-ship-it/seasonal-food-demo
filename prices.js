@@ -18,7 +18,7 @@ window.PRICE_SNAP = {
         "market": "台北一",
         "date": "2026-11-27",
         "crop": "甘藍-初秋",
-        "volume": 183161.0
+        "volume": 183161
       },
       "avg": {
         "price": 25.4,
@@ -37,7 +37,7 @@ window.PRICE_SNAP = {
         "market": "台北一",
         "date": "2026-11-27",
         "crop": "蘿蔔-矸仔",
-        "volume": 36837.0
+        "volume": 36837
       },
       "avg": {
         "price": 12.4,
@@ -51,15 +51,15 @@ window.PRICE_SNAP = {
     },
     "spinach": {
       "latest": {
-        "price": 51.0,
+        "price": 51,
         "unit": "元/公斤",
         "market": "台北一",
         "date": "2026-11-27",
         "crop": "菠菜-圓葉",
-        "volume": 27788.0
+        "volume": 27788
       },
       "avg": {
-        "price": 55.0,
+        "price": 55,
         "days": 21,
         "from": "2026-11-07",
         "to": "2026-11-27"
@@ -75,10 +75,10 @@ window.PRICE_SNAP = {
         "market": "台北一",
         "date": "2026-11-27",
         "crop": "茼蒿",
-        "volume": 5456.0
+        "volume": 5456
       },
       "avg": {
-        "price": 83.0,
+        "price": 83,
         "days": 21,
         "from": "2026-11-07",
         "to": "2026-11-27"
@@ -94,7 +94,7 @@ window.PRICE_SNAP = {
         "market": "屏東市",
         "date": "2026-11-27",
         "crop": "花椰菜-白梗",
-        "volume": 73996.0
+        "volume": 73996
       },
       "avg": {
         "price": 27.3,
@@ -113,7 +113,7 @@ window.PRICE_SNAP = {
         "market": "台北一",
         "date": "2026-11-27",
         "crop": "青花苔",
-        "volume": 32116.0
+        "volume": 32116
       },
       "avg": {
         "price": 29.2,
@@ -132,7 +132,7 @@ window.PRICE_SNAP = {
         "market": "台北一",
         "date": "2026-11-27",
         "crop": "芹菜-白梗",
-        "volume": 7688.0
+        "volume": 7688
       },
       "avg": {
         "price": 42.5,
@@ -151,7 +151,7 @@ window.PRICE_SNAP = {
         "market": "高雄市",
         "date": "2026-11-27",
         "crop": "蓮藕",
-        "volume": 720.0
+        "volume": 720
       },
       "avg": {
         "price": 42.5,
@@ -170,7 +170,7 @@ window.PRICE_SNAP = {
         "market": "板橋區",
         "date": "2026-11-27",
         "crop": "甘薯-臺農57號",
-        "volume": 8497.0
+        "volume": 8497
       },
       "avg": {
         "price": 21.2,
@@ -189,7 +189,7 @@ window.PRICE_SNAP = {
         "market": "台北一",
         "date": "2026-11-27",
         "crop": "南瓜-木瓜型 阿成",
-        "volume": 11941.0
+        "volume": 11941
       },
       "avg": {
         "price": 24.8,
@@ -208,7 +208,7 @@ window.PRICE_SNAP = {
         "market": "台北一",
         "date": "2026-11-27",
         "crop": "芋-檳榔心芋",
-        "volume": 6798.0
+        "volume": 6798
       },
       "avg": {
         "price": 30.5,
@@ -227,7 +227,7 @@ window.PRICE_SNAP = {
         "market": "台北一",
         "date": "2026-11-27",
         "crop": "青江白菜-小梗",
-        "volume": 15435.0
+        "volume": 15435
       },
       "avg": {
         "price": 40.6,
@@ -241,12 +241,12 @@ window.PRICE_SNAP = {
     },
     "water-spinach": {
       "latest": {
-        "price": 76.0,
+        "price": 76,
         "unit": "元/公斤",
         "market": "台北一",
         "date": "2026-11-27",
         "crop": "蕹菜-小葉",
-        "volume": 5880.0
+        "volume": 5880
       },
       "avg": {
         "price": 48.4,
@@ -265,7 +265,7 @@ window.PRICE_SNAP = {
         "market": "台北一",
         "date": "2026-11-27",
         "crop": "絲瓜",
-        "volume": 14826.0
+        "volume": 14826
       },
       "avg": {
         "price": 44.5,
@@ -284,7 +284,7 @@ window.PRICE_SNAP = {
         "market": "台北一",
         "date": "2026-11-27",
         "crop": "苦瓜-白大米",
-        "volume": 14635.0
+        "volume": 14635
       },
       "avg": {
         "price": 53.5,
@@ -303,7 +303,7 @@ window.PRICE_SNAP = {
         "market": "台北一",
         "date": "2026-11-27",
         "crop": "茄子-麻荸茄",
-        "volume": 14495.0
+        "volume": 14495
       },
       "avg": {
         "price": 53.1,
@@ -322,7 +322,7 @@ window.PRICE_SNAP = {
         "market": "台中市",
         "date": "2026-11-27",
         "crop": "毛豆-豆莢",
-        "volume": 334.0
+        "volume": 334
       },
       "avg": {
         "price": 63.5,
@@ -341,10 +341,10 @@ window.PRICE_SNAP = {
         "market": "台北一",
         "date": "2026-11-27",
         "crop": "玉米-糯米黑",
-        "volume": 28640.0
+        "volume": 28640
       },
       "avg": {
-        "price": 25.0,
+        "price": 25,
         "days": 21,
         "from": "2026-11-07",
         "to": "2026-11-27"
@@ -360,7 +360,7 @@ window.PRICE_SNAP = {
         "market": "台北一",
         "date": "2026-11-27",
         "crop": "蘆筍-綠蘆筍",
-        "volume": 386.0
+        "volume": 386
       },
       "avg": {
         "price": 250.2,
@@ -379,7 +379,7 @@ window.PRICE_SNAP = {
         "market": "台北一",
         "date": "2026-11-27",
         "crop": "豌豆-甜豌豆",
-        "volume": 1243.0
+        "volume": 1243
       },
       "avg": {
         "price": 110.3,
@@ -398,7 +398,7 @@ window.PRICE_SNAP = {
         "market": "高雄市",
         "date": "2026-11-27",
         "crop": "洋蔥-本產",
-        "volume": 1920.0
+        "volume": 1920
       },
       "avg": {
         "price": 30.6,
@@ -417,7 +417,7 @@ window.PRICE_SNAP = {
         "market": "屏東市",
         "date": "2026-11-27",
         "crop": "茭白筍-帶殼",
-        "volume": 3940.0
+        "volume": 3940
       },
       "avg": {
         "price": 92.5,
@@ -436,7 +436,7 @@ window.PRICE_SNAP = {
         "market": "台北一",
         "date": "2026-11-27",
         "crop": "黃秋葵",
-        "volume": 1571.0
+        "volume": 1571
       },
       "avg": {
         "price": 46.2,
@@ -469,12 +469,12 @@ window.PRICE_SNAP = {
     },
     "sugar-apple": {
       "latest": {
-        "price": 60.0,
+        "price": 60,
         "unit": "元/公斤",
         "market": "宜蘭市",
         "date": "2026-11-27",
         "crop": "釋迦",
-        "volume": 3450.0
+        "volume": 3450
       },
       "avg": {
         "price": 72.7,
@@ -493,7 +493,7 @@ window.PRICE_SNAP = {
         "market": "台北一",
         "date": "2026-11-27",
         "crop": "棗子",
-        "volume": 1094.0
+        "volume": 1094
       },
       "avg": {
         "price": 113.4,
@@ -512,7 +512,7 @@ window.PRICE_SNAP = {
         "market": "三重區",
         "date": "2026-11-27",
         "crop": "椪柑",
-        "volume": 91966.0
+        "volume": 91966
       },
       "avg": {
         "price": 41.3,
@@ -531,7 +531,7 @@ window.PRICE_SNAP = {
         "market": "台中市",
         "date": "2026-11-27",
         "crop": "甜橙-柳橙",
-        "volume": 22722.0
+        "volume": 22722
       },
       "avg": {
         "price": 27.1,
@@ -550,10 +550,10 @@ window.PRICE_SNAP = {
         "market": "台中市",
         "date": "2026-11-27",
         "crop": "草莓",
-        "volume": 1400.0
+        "volume": 1400
       },
       "avg": {
-        "price": 193.0,
+        "price": 193,
         "days": 17,
         "from": "2026-11-07",
         "to": "2026-11-27"
@@ -569,7 +569,7 @@ window.PRICE_SNAP = {
         "market": "台北一",
         "date": "2026-11-27",
         "crop": "蓮霧-紅蓮霧",
-        "volume": 2710.0
+        "volume": 2710
       },
       "avg": {
         "price": 132.1,
@@ -588,7 +588,7 @@ window.PRICE_SNAP = {
         "market": "台中市",
         "date": "2026-11-27",
         "crop": "番石榴-珍珠芭",
-        "volume": 37717.0
+        "volume": 37717
       },
       "avg": {
         "price": 60.3,
@@ -602,15 +602,15 @@ window.PRICE_SNAP = {
     },
     "pomelo": {
       "latest": {
-        "price": 16.0,
+        "price": 16,
         "unit": "元/公斤",
         "market": "嘉義市",
         "date": "2026-11-09",
         "crop": "柚子-文旦",
-        "volume": 1800.0
+        "volume": 1800
       },
       "avg": {
-        "price": 16.0,
+        "price": 16,
         "days": 4,
         "from": "2026-11-07",
         "to": "2026-11-17"
@@ -621,12 +621,12 @@ window.PRICE_SNAP = {
     },
     "mango": {
       "latest": {
-        "price": 73.0,
+        "price": 73,
         "unit": "元/公斤",
         "market": "三重區",
         "date": "2026-11-27",
         "crop": "芒果-芒果青",
-        "volume": 462.0
+        "volume": 462
       },
       "avg": {
         "price": 106.6,
@@ -645,7 +645,7 @@ window.PRICE_SNAP = {
         "market": "台北一",
         "date": "2026-11-27",
         "crop": "龍眼-十月眼",
-        "volume": 216.0
+        "volume": 216
       },
       "avg": {
         "price": 54.1,
@@ -664,7 +664,7 @@ window.PRICE_SNAP = {
         "market": "台北二",
         "date": "2026-11-27",
         "crop": "西瓜-黃肉",
-        "volume": 10712.0
+        "volume": 10712
       },
       "avg": {
         "price": 12.3,
@@ -683,7 +683,7 @@ window.PRICE_SNAP = {
         "market": "台中市",
         "date": "2026-11-27",
         "crop": "鳳梨-金鑽鳳梨",
-        "volume": 16454.0
+        "volume": 16454
       },
       "avg": {
         "price": 26.3,
@@ -702,7 +702,7 @@ window.PRICE_SNAP = {
         "market": "三重區",
         "date": "2026-11-27",
         "crop": "楊桃-馬來亞種",
-        "volume": 442.0
+        "volume": 442
       },
       "avg": {
         "price": 32.5,
@@ -721,7 +721,7 @@ window.PRICE_SNAP = {
         "market": "台北市場",
         "date": "2026-11-27",
         "crop": "火龍果",
-        "volume": 125.0
+        "volume": 125
       },
       "avg": {
         "price": 174.9,
@@ -740,7 +740,7 @@ window.PRICE_SNAP = {
         "market": "台中市",
         "date": "2026-11-27",
         "crop": "百香果-改良種",
-        "volume": 17179.0
+        "volume": 17179
       },
       "avg": {
         "price": 63.4,
@@ -759,7 +759,7 @@ window.PRICE_SNAP = {
         "market": "台北一",
         "date": "2026-11-27",
         "crop": "梨-雪梨",
-        "volume": 4963.0
+        "volume": 4963
       },
       "avg": {
         "price": 54.6,
@@ -778,7 +778,7 @@ window.PRICE_SNAP = {
         "market": "台北",
         "date": "2026-11-27",
         "crop": "牡蠣養",
-        "volume": 1489.0
+        "volume": 1489
       },
       "avg": {
         "price": 128.9,
@@ -811,12 +811,12 @@ window.PRICE_SNAP = {
     },
     "mullet": {
       "latest": {
-        "price": 50.0,
+        "price": 50,
         "unit": "元/公斤",
         "market": "台北",
         "date": "2026-11-27",
         "crop": "烏仔魚",
-        "volume": 619.0
+        "volume": 619
       },
       "avg": {
         "price": 69.8,
@@ -830,7 +830,7 @@ window.PRICE_SNAP = {
     },
     "mackerel": {
       "latest": {
-        "price": 71.0,
+        "price": 71,
         "unit": "元/公斤",
         "market": "台北",
         "date": "2026-11-27",
@@ -838,7 +838,7 @@ window.PRICE_SNAP = {
         "volume": 1552.5
       },
       "avg": {
-        "price": 50.0,
+        "price": 50,
         "days": 16,
         "from": "2026-11-10",
         "to": "2026-11-28"
@@ -849,12 +849,12 @@ window.PRICE_SNAP = {
     },
     "saury": {
       "latest": {
-        "price": 105.0,
+        "price": 105,
         "unit": "元/公斤",
         "market": "台中",
         "date": "2026-11-28",
         "crop": "秋刀(凍)",
-        "volume": 130.0
+        "volume": 130
       },
       "avg": {
         "price": 108.5,
@@ -864,6 +864,215 @@ window.PRICE_SNAP = {
       },
       "badge": "fair",
       "ratio": 0.968,
+      "src": "aqua"
+    },
+    "green-onion": {
+      "latest": {
+        "price": 50.6,
+        "unit": "元/公斤",
+        "market": "台北一",
+        "date": "2026-11-27",
+        "crop": "青蔥-北蔥",
+        "volume": 83100
+      },
+      "avg": {
+        "price": 51.6,
+        "days": 21,
+        "from": "2026-11-07",
+        "to": "2026-11-27"
+      },
+      "badge": "fair",
+      "ratio": 0.98,
+      "src": "farm"
+    },
+    "tomato": {
+      "latest": {
+        "price": 67.8,
+        "unit": "元/公斤",
+        "market": "台北一",
+        "date": "2026-11-27",
+        "crop": "番茄-牛番茄",
+        "volume": 109473
+      },
+      "avg": {
+        "price": 76.8,
+        "days": 21,
+        "from": "2026-11-07",
+        "to": "2026-11-27"
+      },
+      "badge": "fair",
+      "ratio": 0.882,
+      "src": "farm"
+    },
+    "garlic": {
+      "latest": {
+        "price": 90.1,
+        "unit": "元/公斤",
+        "market": "板橋區",
+        "date": "2026-11-27",
+        "crop": "大蒜-蒜頭",
+        "volume": 1554
+      },
+      "avg": {
+        "price": 98,
+        "days": 21,
+        "from": "2026-11-07",
+        "to": "2026-11-27"
+      },
+      "badge": "fair",
+      "ratio": 0.919,
+      "src": "farm"
+    },
+    "carrot": {
+      "latest": {
+        "price": 31.4,
+        "unit": "元/公斤",
+        "market": "台北一",
+        "date": "2026-11-27",
+        "crop": "胡蘿蔔-清洗",
+        "volume": 93120
+      },
+      "avg": {
+        "price": 28.8,
+        "days": 21,
+        "from": "2026-11-07",
+        "to": "2026-11-27"
+      },
+      "badge": "fair",
+      "ratio": 1.091,
+      "src": "farm"
+    },
+    "banana": {
+      "latest": {
+        "price": 43.9,
+        "unit": "元/公斤",
+        "market": "台中市",
+        "date": "2026-11-27",
+        "crop": "香蕉",
+        "volume": 93242
+      },
+      "avg": {
+        "price": 37.3,
+        "days": 17,
+        "from": "2026-11-07",
+        "to": "2026-11-27"
+      },
+      "badge": "dear",
+      "ratio": 1.177,
+      "src": "farm"
+    },
+    "papaya": {
+      "latest": {
+        "price": 48.6,
+        "unit": "元/公斤",
+        "market": "台中市",
+        "date": "2026-11-27",
+        "crop": "木瓜-網室紅肉",
+        "volume": 109682
+      },
+      "avg": {
+        "price": 46.3,
+        "days": 18,
+        "from": "2026-11-07",
+        "to": "2026-11-27"
+      },
+      "badge": "fair",
+      "ratio": 1.05,
+      "src": "farm"
+    },
+    "grape": {
+      "latest": {
+        "price": 78,
+        "unit": "元/公斤",
+        "market": "台中市",
+        "date": "2026-11-27",
+        "crop": "葡萄-巨峰",
+        "volume": 22644
+      },
+      "avg": {
+        "price": 73,
+        "days": 16,
+        "from": "2026-11-07",
+        "to": "2026-11-27"
+      },
+      "badge": "fair",
+      "ratio": 1.069,
+      "src": "farm"
+    },
+    "milkfish": {
+      "latest": {
+        "price": 97.9,
+        "unit": "元/公斤",
+        "market": "岡山",
+        "date": "2026-11-27",
+        "crop": "虱目魚",
+        "volume": 14752
+      },
+      "avg": {
+        "price": 94.7,
+        "days": 14,
+        "from": "2026-11-10",
+        "to": "2026-11-27"
+      },
+      "badge": "fair",
+      "ratio": 1.034,
+      "src": "aqua"
+    },
+    "tilapia": {
+      "latest": {
+        "price": 55,
+        "unit": "元/公斤",
+        "market": "台中",
+        "date": "2026-11-27",
+        "crop": "吳郭魚",
+        "volume": 26114
+      },
+      "avg": {
+        "price": 56,
+        "days": 14,
+        "from": "2026-11-10",
+        "to": "2026-11-27"
+      },
+      "badge": "fair",
+      "ratio": 0.983,
+      "src": "aqua"
+    },
+    "red-bream": {
+      "latest": {
+        "price": 295.6,
+        "unit": "元/公斤",
+        "market": "台北",
+        "date": "2026-11-27",
+        "crop": "赤宗",
+        "volume": 991
+      },
+      "avg": {
+        "price": 144.3,
+        "days": 14,
+        "from": "2026-11-10",
+        "to": "2026-11-27"
+      },
+      "badge": "dear",
+      "ratio": 2.048,
+      "src": "aqua"
+    },
+    "squid": {
+      "latest": {
+        "price": 244.9,
+        "unit": "元/公斤",
+        "market": "台中",
+        "date": "2026-11-28",
+        "crop": "透抽",
+        "volume": 1757
+      },
+      "avg": {
+        "price": 213,
+        "days": 16,
+        "from": "2026-11-10",
+        "to": "2026-11-28"
+      },
+      "badge": "fair",
+      "ratio": 1.15,
       "src": "aqua"
     }
   }
