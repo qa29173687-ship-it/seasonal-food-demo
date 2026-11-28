@@ -9,10 +9,33 @@
   const JIN_TO_KG = NTPC.jinToKg || 0.6;
   const THRESH = NTPC.threshold || 0.15;
   const TABS = [
-    { id: "market", label: "買菜", ico: "🧺" },
-    { id: "dishes", label: "當季料理", ico: "🥘" },
-    { id: "list", label: "清單", ico: "☑️" }
+    { id: "market", label: "買菜", icon: "bag" },
+    { id: "dishes", label: "當季料理", icon: "utensils" },
+    { id: "list", label: "清單", icon: "list" }
   ];
+
+  const ICONS = {
+    bag: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+    utensils: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+    basket: '<path d="m15 11-1 9"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/><path d="M4.5 15.5h15"/><path d="m5 11 4-7"/><path d="m9 11 1 9"/>',
+    pot: '<path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/>',
+    list: '<path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/>',
+    search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+    chevronLeft: '<path d="m15 18-6-6 6-6"/>',
+    chevronRight: '<path d="m9 18 6-6-6-6"/>',
+    leaf: '<path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20"/><path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13"/>',
+    apple: '<path d="M12 6.528V3a1 1 0 0 1 1-1h0"/><path d="M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21"/>',
+    fish: '<path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M2 12c2.2 2 4.2 2 4.5 0C6 10 4 10 2 12Z"/>',
+    beef: '<path d="M16.4 13.7A6.5 6.5 0 1 0 6.28 6.6c-1.1 3.13-.78 3.9-3.18 6.08A3 3 0 0 0 5 18c4 0 8.4-1.8 11.4-4.3"/><path d="m18.5 6 1.754 3.5a6.48 6.48 0 0 1-1.854 8.2C15.4 20.2 11 22 7 22a3 3 0 0 1-2.68-1.66L2.4 16.5"/><circle cx="12.5" cy="8.5" r="2.5"/>'
+  };
+  function icon(name, size) {
+    const inner = ICONS[name] || "";
+    const s = size || 18;
+    return `<svg class="icon" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+  }
+  function catIcon(cat) {
+    return cat === "果" ? "apple" : cat === "海" ? "fish" : cat === "肉" ? "beef" : "leaf";
+  }
 
   const state = {
     tab: "market",
@@ -41,10 +64,9 @@
     return `<span class="badge ${kind}">${escapeHtml(text)}</span>`;
   }
   function seasonBadge(item, month) {
-    return inSeason(item, month) ? badgeEl("in", "當季") : badgeEl("out", "非產季");
-  }
-  function emojiClass(cat) {
-    return cat === "果" ? "fruit" : cat === "海" ? "sea" : cat === "肉" ? "meat" : "";
+    return inSeason(item, month)
+      ? `<span class="flag in"><i></i>當季</span>`
+      : `<span class="flag out"><i></i>非產季</span>`;
   }
 
   function fmtNum(n) {
@@ -140,14 +162,15 @@
       <p><a href="${escapeHtml(NTPC.sourceListUrl || NTPC.sourcePageUrl || '#')}" target="_blank" rel="noopener noreferrer">新北市政府市場處 公有零售市場每週物價調查</a> · ${escapeHtml(week)} · 單位為元／台斤。優先採用中和枋寮市場，若該市場當週無斤價，改用新北每週平均。</p>
       <p><a href="https://data.moa.gov.tw/open_detail.aspx?id=037" target="_blank" rel="noopener noreferrer">農業部 農產品批發市場交易行情</a>${moaRange ? ` · 交易日約 ${escapeHtml(moaRange)}` : ""}，只作為近期批發漲跌趨勢，不用來判斷現場貴不貴。</p>
       <p>挑選、保存和料理是示範內容，依據台灣常見做法整理，不是官方教材。調查價為平均參考，各攤品質不同。</p>
+      <p>畫面依 unslop 方法調整。unslop by Damir Sokolovsky（<a href="https://x.com/heydamir" target="_blank" rel="noopener noreferrer">@heydamir</a>），CC BY 4.0。</p>
     </div>`;
   }
 
   function renderTabs() {
-    tabbar.innerHTML = TABS.map(t => `
-      <button type="button" data-tab="${t.id}" class="${state.tab === t.id && !state.detailId ? "on" : ""}">
-        <span class="ico-wrap"><span class="ico">${t.ico}</span></span>
-        ${t.label}
+    tabbar.innerHTML = TABS.map(tab => `
+      <button type="button" data-tab="${tab.id}" class="${state.tab === tab.id && !state.detailId ? "on" : ""}">
+        <span class="ico-wrap">${icon(tab.icon)}</span>
+        ${tab.label}
       </button>`).join("");
   }
 
@@ -196,9 +219,9 @@
       <div class="screen-body">
         <p class="kicker">當季不踩雷</p>
         <h2 class="page-title">帶去菜市場比價</h2>
-        <p class="sub">${week} · 標準是新北公有市場調查價（元／台斤）</p>
+        <p class="sub">${week} · 標準是新北公有市場調查價<span class="nowrap">（元／台斤）</span></p>
         <div class="demo-banner">貴不貴以中和枋寮為準；沒有枋寮斤價時改看新北平均。調查價是平均參考，各攤品質不同。±15% 內算正常。</div>
-        <input class="search" type="search" enterkeyhint="search" placeholder="搜尋，例如 高麗菜、白帶魚" value="${escapeHtml(state.q)}" data-search>
+        <input class="search" type="search" enterkeyhint="search" placeholder="搜尋菜名，如高麗菜、白帶魚" value="${escapeHtml(state.q)}" data-search>
         <div class="filter-cats">
           ${filters.map(f => `<button type="button" data-filter="${f}" class="${state.filter === f ? "on" : ""}">${f === "調查價" ? "本週有調查" : f}</button>`).join("")}
         </div>
@@ -206,14 +229,14 @@
           const n = ntpc(it.id);
           const tr = moaTrend(it.id);
           return `<button type="button" class="item-row" data-open="${it.id}">
-            <span class="emoji ${emojiClass(it.cat)}" aria-hidden="true">${it.emoji}</span>
+            <span class="ico-box" aria-hidden="true">${icon(catIcon(it.cat))}</span>
             <span class="item-main">
               <span class="item-name">${escapeHtml(it.name)}</span>
               <span class="item-meta">${escapeHtml(priceLine(it))}${tr ? ` · 批發趨勢 ${tr.label}` : ""}</span>
             </span>
             <span class="item-side">
               ${seasonBadge(it, t.m)}
-              ${n && n.standard != null ? badgeEl("cat", "可比價") : badgeEl("demo", "無比價")}
+              ${n && n.standard != null ? `<span class="meta">可比價</span>` : `<span class="meta">無比價</span>`}
             </span>
           </button>`;
         }).join("") : `<p class="empty">找不到符合的品項，試試其他名稱或改看「全部」。</p>`}
@@ -246,15 +269,15 @@
       const seas = seasonalIngs(d, month);
       const ingChips = seas.map(ing => {
         const it = itemById(ing.itemId);
-        return `<button type="button" class="ing-chip" data-open="${it.id}"><span class="ie">${it.emoji}</span>${escapeHtml(it.name)}</button>`;
+        return `<button type="button" class="ing-chip" data-open="${it.id}">${escapeHtml(it.name)}</button>`;
       }).join("");
       const steps = (d.steps || []).map((s, i) => `<li><span class="sn">${i + 1}</span>${escapeHtml(s)}</li>`).join("");
       return `<article class="dish-card">
         <div class="dish-top">
           <h3>${escapeHtml(d.name)}</h3>
           <div class="pills">
-            ${d.lowOil ? badgeEl("in", "少油") : ""}
-            ${badgeEl("cat", d.time || "")}
+            ${d.lowOil ? `<span class="meta">少油</span>` : ""}
+            ${d.time ? `<span class="meta">${escapeHtml(d.time)}</span>` : ""}
           </div>
         </div>
         <p class="ings-label">本月當季食材</p>
@@ -269,9 +292,9 @@
         <h2 class="page-title">${month}月當季料理</h2>
         <p class="sub">${isNow ? "依本月當季食材來的家常菜。" : "已切換月份，看該月當季食材的家常菜。"}做法簡單，約 6－10 道，部分標示少油。</p>
         <div class="month-bar">
-          <button type="button" class="nav-m" data-month-nav="-1" aria-label="上一個月">‹</button>
+          <button type="button" class="nav-m" data-month-nav="-1" aria-label="上一個月">${icon("chevronLeft", 16)}</button>
           <div class="month-scroll">${chips}</div>
-          <button type="button" class="nav-m" data-month-nav="1" aria-label="下一個月">›</button>
+          <button type="button" class="nav-m" data-month-nav="1" aria-label="下一個月">${icon("chevronRight", 16)}</button>
         </div>
         <div class="demo-banner">料理是示範內容，依據台灣常見家常做法整理，不是官方食譜，也不含價格。</div>
         ${cards || `<p class="empty">這個月還沒有整理到的料理。</p>`}
@@ -356,9 +379,9 @@
 
     return `<section class="screen is-on" aria-label="${escapeHtml(item.name)}">
       <div class="screen-body">
-        <div class="back-row"><button type="button" data-back>‹ 返回</button></div>
+        <div class="back-row"><button type="button" data-back>${icon("chevronLeft", 16)} 返回</button></div>
         <div class="detail-hero">
-          <span class="emoji ${emojiClass(item.cat)}">${item.emoji}</span>
+          <span class="ico-box" aria-hidden="true">${icon(catIcon(item.cat), 22)}</span>
           <div>
             <h2>${escapeHtml(item.name)}</h2>
             <div class="pills">

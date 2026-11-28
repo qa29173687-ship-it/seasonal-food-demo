@@ -25,3 +25,9 @@
 ## 操作
 
 用手機或桌面瀏覽器打開 `index.html`，或造訪上方 GitHub Pages。清單存在這台裝置的 localStorage，不會上傳。
+
+上一版畫面：https://qa29173687-ship-it.github.io/seasonal-food-demo/v1/
+
+## 畫面
+
+這一版的間距、色彩、字體與圖示依 [unslop](https://github.com/heydamir/unslop) 方法調整。unslop by Damir Sokolovsky（[@heydamir](https://x.com/heydamir)），CC BY 4.0。
