@@ -458,8 +458,60 @@ h2.page-title { font-size: 22px; font-weight: 800; letter-spacing: .01em; line-h
   padding: 10px 12px;
   margin: 8px 0 12px;
 }
-.dish-card h3 { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+.dish-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 14px;
+  margin: 12px 0;
+}
+.dish-card h3 { font-size: 17px; font-weight: 800; margin: 0 0 6px; line-height: 1.3; }
 .dish-card p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+.dish-top { margin-bottom: 8px; }
+.ings-label { font-size: 11px; font-weight: 800; letter-spacing: .06em; color: var(--leaf-deep); margin: 8px 0 6px; }
+.ing-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.ing-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--leaf-soft);
+  color: var(--leaf-deep);
+  border-radius: 999px;
+  padding: 5px 10px 5px 7px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 0;
+}
+.ing-chip .ie { font-size: 14px; }
+.ing-chip:active { transform: scale(.97); }
+.dish-steps {
+  list-style: none;
+  margin: 12px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dish-steps li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.dish-steps .sn {
+  flex: none;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--leaf-soft);
+  color: var(--leaf-deep);
+  font-size: 11px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  margin-top: 1px;
+}
+.dish-card .btn { margin-top: 14px; }
 .ings { font-size: 12px; margin-top: 8px; color: var(--ink); line-height: 1.5; }
 
 /* checklist */

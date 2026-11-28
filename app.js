@@ -10,6 +10,7 @@
   const THRESH = NTPC.threshold || 0.15;
   const TABS = [
     { id: "market", label: "買菜", ico: "🧺" },
+    { id: "dishes", label: "當季料理", ico: "🥘" },
     { id: "list", label: "清單", ico: "☑️" }
   ];
 
@@ -17,6 +18,7 @@
     tab: "market",
     q: "",
     filter: "調查價", // 調查價 | 當季 | 全部
+    month: new Date().getMonth() + 1,
     detailId: null,
     unit: "jin", // jin | kg | bunch | piece
     vendor: "",
@@ -154,8 +156,13 @@
     renderTabs();
     if (state.detailId) screens.innerHTML = renderDetail(state.detailId);
     else if (state.tab === "list") screens.innerHTML = renderList();
+    else if (state.tab === "dishes") screens.innerHTML = renderDishes();
     else screens.innerHTML = renderMarket();
     tickClock();
+    if (state.tab === "dishes" && !state.detailId) {
+      const on = screens.querySelector(".month-chip.on");
+      if (on) on.scrollIntoView({ inline: "center", block: "nearest", behavior: "auto" });
+    }
   }
 
   function listItems() {
@@ -215,7 +222,66 @@
     </section>`;
   }
 
+  function itemById(id) { return DATA.items.find(it => it.id === id) || null; }
+
+  function seasonalIngs(dish, month) {
+    return (dish.ingredients || []).filter(ing => {
+      const it = itemById(ing.itemId);
+      return it && inSeason(it, month) && it.months.length < 12;
+    });
+  }
+
+  function monthDishes(month) {
+    return (DATA.dishes || []).filter(d => d.months && d.months.includes(month));
+  }
+
+  function renderDishes() {
+    const month = state.month;
+    const list = monthDishes(month);
+    const isNow = month === today().m;
+    const chips = Array.from({ length: 12 }, (_, i) => i + 1).map(m =>
+      `<button type="button" class="month-chip ${m === month ? "on" : ""}" data-month="${m}">${m}月</button>`
+    ).join("");
+    const cards = list.map(d => {
+      const seas = seasonalIngs(d, month);
+      const ingChips = seas.map(ing => {
+        const it = itemById(ing.itemId);
+        return `<button type="button" class="ing-chip" data-open="${it.id}"><span class="ie">${it.emoji}</span>${escapeHtml(it.name)}</button>`;
+      }).join("");
+      const steps = (d.steps || []).map((s, i) => `<li><span class="sn">${i + 1}</span>${escapeHtml(s)}</li>`).join("");
+      return `<article class="dish-card">
+        <div class="dish-top">
+          <h3>${escapeHtml(d.name)}</h3>
+          <div class="pills">
+            ${d.lowOil ? badgeEl("in", "少油") : ""}
+            ${badgeEl("cat", d.time || "")}
+          </div>
+        </div>
+        <p class="ings-label">本月當季食材</p>
+        <div class="ing-row">${ingChips || `<span class="muted">本月沒有可對應的當季品項</span>`}</div>
+        <ol class="dish-steps">${steps}</ol>
+        <button type="button" class="btn" data-add-dish="${d.id}">加入清單</button>
+      </article>`;
+    }).join("");
+    return `<section class="screen is-on" aria-label="當季料理">
+      <div class="screen-body">
+        <p class="kicker">當季不踩雷 · 示範內容</p>
+        <h2 class="page-title">${month}月當季料理</h2>
+        <p class="sub">${isNow ? "依本月當季食材來的家常菜。" : "已切換月份，看該月當季食材的家常菜。"}做法簡單，約 6－10 道，部分標示少油。</p>
+        <div class="month-bar">
+          <button type="button" class="nav-m" data-month-nav="-1" aria-label="上一個月">‹</button>
+          <div class="month-scroll">${chips}</div>
+          <button type="button" class="nav-m" data-month-nav="1" aria-label="下一個月">›</button>
+        </div>
+        <div class="demo-banner">料理是示範內容，依據台灣常見家常做法整理，不是官方食譜，也不含價格。</div>
+        ${cards || `<p class="empty">這個月還沒有整理到的料理。</p>`}
+        ${sourceBlock()}
+      </div>
+    </section>`;
+  }
+
   function renderDetail(id) {
+
     const item = DATA.items.find(it => it.id === id);
     if (!item) return renderMarket();
     const month = today().m;
@@ -331,7 +397,7 @@
       <div class="screen-body">
         <p class="kicker">只存在這台裝置</p>
         <h2 class="page-title">買菜清單</h2>
-        <p class="sub">${items.length ? `共 ${items.length} 項，還有 ${left} 項沒勾。` : "在品項頁把要買的加進來，去市場時核對調查價。"}</p>
+        <p class="sub">${items.length ? `共 ${items.length} 項，還有 ${left} 項沒勾。` : "在品項頁或當季料理把要買的加進來，去市場時核對調查價。"}</p>
         ${items.length ? items.map((it, i) => `
           <button type="button" class="check ${it.checked ? "on" : ""}" data-toggle="${i}">
             <span class="box" aria-hidden="true"></span>
@@ -339,7 +405,7 @@
               <span class="lab">${escapeHtml(it.name)}${it.qty ? ` · ${escapeHtml(it.qty)}` : ""}</span>
               ${it.from ? `<div class="from">來自「${escapeHtml(it.from)}」</div>` : ""}
             </span>
-          </button>`).join("") : `<p class="empty">清單還是空的。<br>回到買菜頁，點進品項再加入。</p>`}
+          </button>`).join("") : `<p class="empty">清單還是空的。<br>回到買菜或當季料理，把要買的加進來。</p>`}
         ${items.length ? `<div class="btn-row">
           <button type="button" class="btn ghost" data-clear="checked">清除已勾選</button>
           <button type="button" class="btn ghost" data-clear="all">全部清空</button>
@@ -384,6 +450,29 @@
       render();
       const input = screens.querySelector("[data-vendor]");
       if (input) input.focus();
+      return;
+    }
+    const monthBtn = ev.target.closest("[data-month]");
+    if (monthBtn) {
+      state.month = Number(monthBtn.getAttribute("data-month"));
+      render();
+      return;
+    }
+    const monthNav = ev.target.closest("[data-month-nav]");
+    if (monthNav) {
+      const delta = Number(monthNav.getAttribute("data-month-nav"));
+      state.month = ((state.month - 1 + delta + 12) % 12) + 1;
+      render();
+      return;
+    }
+    const addDish = ev.target.closest("[data-add-dish]");
+    if (addDish) {
+      ev.preventDefault();
+      const dish = (DATA.dishes || []).find(d => d.id === addDish.getAttribute("data-add-dish"));
+      if (dish) {
+        const n = addIngredients(dish.ingredients || [], dish.name);
+        toast(n ? `已加入「${dish.name}」的食材` : "清單裡都已經有了");
+      }
       return;
     }
     const addItem = ev.target.closest("[data-add-item]");
